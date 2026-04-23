@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pembayaran Berhasil - PT SportZone</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="navbar-container">
+        <div class="navbar-brand">
+          <h1>🏪 PT SportZone</h1>
+        </div>
+        <div class="navbar-user">
+          <span>User: <strong><%= user %></strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="success-container">
+        <div class="success-card">
+          <div class="success-icon">✓</div>
+          <h1>Pembayaran Berhasil!</h1>
+
+          <div class="transaction-details">
+            <h2>Detail Transaksi</h2>
+
+            <div class="detail-item">
+              <span>ID Transaksi:</span>
+              <strong><%= transaction.transactionId %></strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Produk:</span>
+              <strong><%= transaction.product %></strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Jumlah:</span>
+              <strong><%= transaction.quantity %> pcs</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Total Pembayaran:</span>
+              <strong
+                >Rp<%= transaction.totalPrice.toLocaleString('id-ID') %></strong
+              >
+            </div>
+
+            <div class="detail-item">
+              <span>Nama Penerima:</span>
+              <strong><%= transaction.name %></strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Alamat:</span>
+              <strong><%= transaction.address %></strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Metode Pembayaran:</span>
+              <strong><%= transaction.paymentMethod %></strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Waktu Transaksi:</span>
+              <strong><%= transaction.timestamp %></strong>
+            </div>
+          </div>
+
+          <div class="success-message">
+            <p>Terima kasih telah berbelanja di PT SportZone!</p>
+            <p>Pesanan Anda akan segera diproses dan dikirim.</p>
+          </div>
+
+          <div class="success-buttons">
+            <a href="/home" class="btn btn-primary">Kembali ke Toko</a>
+            <a href="/logout" class="btn btn-secondary">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; 2024 PT SportZone - Security Operation Center Simulation</p>
+    </footer>
+  </body>
+</html>

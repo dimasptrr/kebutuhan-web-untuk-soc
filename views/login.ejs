@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - PT SportZone</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h1>PT SportZone</h1>
+      <h2>Login</h2>
+      
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger">
+          ⚠️ <%= error %>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/login">
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            placeholder="Masukkan username" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="Masukkan password" 
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+
+      <div class="auth-footer">
+        Belum punya akun? <a href="/register">Daftar di sini</a>
+      </div>
+
+      <div class="demo-info">
+        <p><strong>Info Demo:</strong></p>
+        <p>Username: demo | Password: 123456</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Auto-fill demo account
+    document.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('demo') === 'true') {
+        document.getElementById('username').value = 'demo';
+        document.getElementById('password').value = '123456';
+      }
+    });
+  </script>
+</body>
+</html>
